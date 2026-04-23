@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دريم للتسوق - نظام إدارة المنشورات</title>
+    <!-- مكتبة Tailwind CSS للتصميم -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* خطوط مريحة للعين */
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+        body { font-family: 'Tajawal', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#eaedf1] text-[#333] pb-10 min-h-screen">
+
+    <!-- Classic Top Navbar -->
+    <nav class="bg-[#2c3e50] text-white py-3 md:py-4 px-4 md:px-6 shadow-md border-b-4 border-[#3498db] flex items-center justify-between">
+        <div class="flex items-center gap-2 md:gap-3">
+            <!-- Facebook Icon -->
+            <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <h1 class="text-base md:text-xl font-bold tracking-wide truncate">دريم للتسوق | نظام إدارة المنشورات</h1>
+        </div>
+        <div class="text-xs md:text-sm bg-[#1a252f] px-2 md:px-3 py-1 rounded text-[#ecf0f1] hidden sm:flex items-center gap-2">
+            <!-- FileText Icon -->
+            <svg class="w-4 h-4 text-[#3498db]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            يتوفر أكثر من 3500 صيغة
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto p-3 md:p-6 mt-2 md:mt-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-6">
+            
+            <!-- Left Column: Form Controls -->
+            <div class="lg:col-span-6 flex flex-col gap-4">
+                
+                <div class="bg-white rounded-md shadow-sm border border-[#d1d5db] overflow-hidden">
+                    <div class="bg-[#f8f9fa] border-b border-[#d1d5db] px-5 py-3 font-bold text-[#495057] flex items-center gap-2">
+                        بيانات المنشور الأساسية
+                    </div>
+                    
+                    <div class="p-5 space-y-6">
+                        <!-- Product Name -->
+                        <div>
+                            <label class="block text-sm font-bold text-[#495057] mb-2">اسم المادة <span class="text-[#dc3545]">*</span></label>
+                            <input type="text" id="product-name" placeholder="مثال: اندومي كاسة سعودي" class="w-full px-3 py-2 border border-[#ced4da] rounded-sm focus:border-[#86b7fe] focus:ring-1 focus:ring-[#86b7fe] outline-none text-[#212529] bg-white transition-colors">
+                        </div>
+
+                        <!-- Dynamic Details List -->
+                        <div class="bg-[#f8f9fa] p-3 md:p-4 border border-[#e9ecef] rounded-sm">
+                            <label class="block text-sm font-bold text-[#495057] mb-3">التفاصيل والوصف (نقاط منظمة)</label>
+                            <div id="details-container" class="space-y-3">
+                                <!-- Details will be added here via JS -->
+                            </div>
+                            <button id="add-detail-btn" class="mt-4 flex items-center gap-2 text-sm text-[#0d6efd] font-bold hover:underline py-1 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+                                إضافة تفصيل آخر
+                            </button>
+                        </div>
+
+                        <!-- Prices Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
+                            <div>
+                                <label class="block text-sm font-bold text-[#495057] mb-2">السعر القديم (اختياري)</label>
+                                <div class="relative">
+                                    <input type="number" id="old-price" placeholder="500" class="w-full px-3 py-2.5 md:py-2 border border-[#ced4da] rounded-sm focus:border-[#86b7fe] focus:ring-1 focus:ring-[#86b7fe] outline-none pl-12 text-left bg-white" dir="ltr">
+                                    <span class="absolute left-3 top-3 md:top-2.5 text-[#6c757d] text-sm">د.ع</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-[#495057] mb-2">السعر الجديد <span class="text-[#dc3545]">*</span></label>
+                                <div class="relative">
+                                    <input type="number" id="new-price" placeholder="250" class="w-full px-3 py-2.5 md:py-2 border border-[#ced4da] rounded-sm focus:border-[#86b7fe] focus:ring-1 focus:ring-[#86b7fe] outline-none pl-12 text-left bg-white" dir="ltr">
+                                    <span class="absolute left-3 top-3 md:top-2.5 text-[#6c757d] text-sm">د.ع</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image Upload -->
+                        <div class="border-t border-[#dee2e6] pt-5 mt-2">
+                            <label class="block text-sm font-bold text-[#495057] mb-2">الصورة المرفقة (للمعاينة فقط)</label>
+                            <label class="flex items-center justify-center w-full h-24 border-2 border-[#ced4da] border-dashed rounded-sm cursor-pointer bg-[#f8f9fa] hover:bg-[#e9ecef] transition-all">
+                                <div class="flex flex-col items-center justify-center">
+                                    <svg class="w-6 h-6 mb-1 text-[#6c757d]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    <span class="text-sm text-[#495057] font-semibold">اضغط لاختيار صورة</span>
+                                </div>
+                                <input type="file" id="image-upload" class="hidden" accept="image/*">
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Preview & Output -->
+            <div class="lg:col-span-6 flex flex-col gap-4">
+                
+                <!-- Action Bar -->
+                <div class="bg-white p-3 md:p-4 rounded-md shadow-sm border border-[#d1d5db] flex flex-col sm:flex-row gap-3 items-center justify-between">
+                    <button id="change-template-btn" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#6c757d] hover:bg-[#5a6268] text-white px-5 py-3 md:py-2.5 rounded-sm font-bold transition-all border border-[#5a6268]">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        تغيير الصياغة (القالب)
+                    </button>
+
+                    <button id="copy-btn" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#0d6efd] hover:bg-[#0b5ed7] text-white border border-[#0a58ca] px-6 py-3 md:py-2.5 rounded-sm font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                        <span id="copy-icon">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </span>
+                        <span id="copy-text">نسخ النص</span>
+                    </button>
+                </div>
+
+                <!-- Facebook Mockup Preview -->
+                <div class="bg-white rounded-md shadow-sm border border-[#d1d5db] overflow-hidden">
+                    <div class="bg-[#f8f9fa] p-3 border-b border-[#dee2e6] flex items-center gap-2 text-[#495057] text-sm font-bold">
+                        <svg class="w-5 h-5 text-[#1877f2]" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        المعاينة (النتيجة النهائية)
+                    </div>
+                    
+                    <div class="p-4">
+                        <!-- Post Header -->
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-[#e7f3ff] rounded-full flex items-center justify-center text-[#1877f2] font-bold text-lg border border-[#cce5ff] shrink-0">د</div>
+                            <div>
+                                <h3 class="font-bold text-[15px] text-[#050505] leading-tight hover:underline cursor-pointer">دريم للتسوق - الزنجيلي</h3>
+                                <p class="text-[13px] text-[#65676b] flex items-center gap-1">الآن · 🌎</p>
+                            </div>
+                        </div>
+
+                        <!-- Text Content -->
+                        <div id="post-text-container" class="text-[15px] text-[#050505] whitespace-pre-wrap leading-relaxed font-sans mb-4 min-h-[100px]">
+                            <!-- Empty state placeholder -->
+                            <div id="empty-state" class="flex items-center gap-2 text-[#6c757d] bg-[#f8f9fa] p-4 rounded-sm border border-[#e9ecef]">
+                                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                يرجى إدخال البيانات في لوحة التحكم لرؤية النص هنا...
+                            </div>
+                            <!-- Actual post text -->
+                            <div id="actual-post-text" class="hidden"></div>
+                        </div>
+
+                        <!-- Image Preview -->
+                        <div id="image-container" class="hidden -mx-4 border-t border-b border-[#ced4da]">
+                            <img id="preview-img" src="" alt="Preview" class="w-full object-cover max-h-[500px]">
+                        </div>
+                        
+                        <!-- Image Placeholder -->
+                        <div id="image-placeholder" class="hidden -mx-4 border-t border-b border-[#e9ecef] bg-[#f8f9fa] h-48 flex items-center justify-center text-[#adb5bd] text-sm">
+                            (مساحة الصورة المرفقة)
+                        </div>
+
+                        <!-- FB Action Buttons -->
+                        <div class="mt-2 pt-1 border-t border-[#ced4da] flex justify-between px-1">
+                            <div class="flex-1 flex items-center justify-center gap-2 text-[#65676b] text-[15px] font-bold hover:bg-[#f0f2f5] py-2 rounded-sm cursor-pointer transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.514"></path></svg>
+                                أعجبني
+                            </div>
+                            <div class="flex-1 flex items-center justify-center gap-2 text-[#65676b] text-[15px] font-bold hover:bg-[#f0f2f5] py-2 rounded-sm cursor-pointer transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                                تعليق
+                            </div>
+                            <div class="flex-1 flex items-center justify-center gap-2 text-[#65676b] text-[15px] font-bold hover:bg-[#f0f2f5] py-2 rounded-sm cursor-pointer transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+                                مشاركة
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data sources
+        const intros = [
+            "عرض خاص 🎁", "🔥 تحطيم الأسعار في دريم مول! 🔥", "عروض دريم مول ما تخلص! 😍", 
+            "وفر فلوسك وتسوق بذكاء 💡", "💥 لأنكم تستاهلون الأفضل 💥", "📣 إعلان هام لزبائننا الكرام 📣", 
+            "🌟 عرض خاص ومميز 🌟", "تدور على التوفير؟ 🤔 جبنالك الحل!", "🚀 عروضنا مستمرة وبأسعار تنافسية 🚀", 
+            "✨ جديدنا اليوم وبسعر خيالي ✨", "رجعت العروض القوية 💪", "أقوى العروض وأنسب الأسعار 🛒", 
+            "يا هلا بزبائننا الكرام 🌺", "نحطّم الأسعار لعيونكم 😉👇", "🚨 عرض ناري لا يُفوت 🚨",
+            "فرصة لا تعوض من دريم مول ⏳", "تخفيضات كبرى بانتظاركم 🎊", "الأسعار الأقل دائماً عندنا 💸",
+            "تسوق أكثر وادفع أقل 🛍️", "مفاجأة اليوم من دريم مول 🎁", "اكتشفوا عروضنا المذهلة 🤩",
+            "عروض حصرية لفترة محدودة ⏱️", "لأننا نهتم بميزانيتك 💰", "الجودة العالية والسعر المناسب ✨",
+            "لا تدع العرض يفوتك! 🏃‍♂️"
+        ];
+
+        const contexts = [
+            "الآن متوفر:\n{product}{details}", 
+            "وفر أكثر مع عروضنا الجديدة على:\n{product}{details}", 
+            "وفرنالكم اليوم:\n{product}{details}", 
+            "لكل زبائننا، الآن متوفر:\n{product}{details}", 
+            "اغتنم الفرصة واحصل على:\n{product}{details}",
+            "وصلنا حديثاً وبسعر العرض:\n{product}{details}",
+            "نقدم لكم المنتج المميز:\n{product}{details}",
+            "المنتج الأفضل بانتظاركم:\n{product}{details}",
+            "اختياركم الأول دائماً متوفر الآن:\n{product}{details}",
+            "لا تتردد في تجربة:\n{product}{details}"
+        ];
+
+        const outros = [
+            "مع مول دريم، تسوق أفضل المنتجات بأفضل الاسعار", "لا تفوتوا الفرصة!", 
+            "سارعوا قبل نفاد الكمية 🏃‍♂️🏃‍♀️", "جودة عالية وسعر يرضيكم!", 
+            "زورونا اليوم واكتشفوا المزيد من العروض!", "ننتظركم في دريم مول!", 
+            "دريم مول.. خياركم الأول للتسوق.", "تسوقوا الآن واستفيدوا من العرض.", 
+            "حياكم الله في دريم مول.", "الكمية محدودة، لحقوا عليها!", 
+            "رضاكم هو هدفنا.", "أهلاً وسهلاً بكم في أي وقت.", 
+            "كل ما تحتاجه العائلة تحت سقف واحد.", "دائماً بخدمتكم لتلبية احتياجاتكم.", 
+            "تسوّق بكل راحة واطمئنان معنا."
+        ];
+
+        const footerText = `______________________________
+📍 العنوان: الموصل / حي الزنجيلي الشارع العام.
+🛒 يتوفر لدينا كل ما يحتاجه البيت الموصلي.
+⏰ متواجدين طيلة ايام الاسبوع 
+من الساعة ( 9 ) صباحآ حتى الساعة (00•1) ليلا.
+📞 للاستفسار يمكنكم الاتصال على الارقام التالية:
+07705964573
+07518413158
+07503088042
+✉️ او مراسلة الصفحة.`;
+
+        // State
+        let currentCombo = { intro: 0, context: 0, outro: 0 };
+        let finalGeneratedText = "";
+        let uploadedImageURL = null;
+
+        // Elements
+        const productNameEl = document.getElementById('product-name');
+        const oldPriceEl = document.getElementById('old-price');
+        const newPriceEl = document.getElementById('new-price');
+        const detailsContainer = document.getElementById('details-container');
+        const addDetailBtn = document.getElementById('add-detail-btn');
+        const changeTemplateBtn = document.getElementById('change-template-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const copyIcon = document.getElementById('copy-icon');
+        const copyText = document.getElementById('copy-text');
+        const imageUpload = document.getElementById('image-upload');
+        
+        const emptyStateEl = document.getElementById('empty-state');
+        const actualPostTextEl = document.getElementById('actual-post-text');
+        const imagePlaceholderEl = document.getElementById('image-placeholder');
+        const imageContainerEl = document.getElementById('image-container');
+        const previewImgEl = document.getElementById('preview-img');
+
+        // Functions
+        function generateRandomCombo() {
+            currentCombo = {
+                intro: Math.floor(Math.random() * intros.length),
+                context: Math.floor(Math.random() * contexts.length),
+                outro: Math.floor(Math.random() * outros.length)
+            };
+            updatePreview();
+        }
+
+        function createDetailRow(value = "") {
+            const row = document.createElement('div');
+            row.className = 'flex items-center gap-2 detail-row';
+            row.innerHTML = `
+                <div class="text-[#6c757d]">🔸</div>
+                <input type="text" value="${value}" placeholder="التفصيل" class="detail-input flex-1 px-3 py-2.5 md:py-2 border border-[#ced4da] rounded-sm focus:border-[#86b7fe] focus:ring-1 focus:ring-[#86b7fe] outline-none text-[#212529] bg-white transition-colors">
+                <button type="button" class="remove-btn p-2 text-[#dc3545] hover:bg-[#ffe6e6] rounded-sm border border-transparent hover:border-[#dc3545] transition-colors shrink-0" title="حذف التفصيل">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                </button>
+            `;
+            detailsContainer.appendChild(row);
+
+            // Add event listeners for this new row
+            row.querySelector('.detail-input').addEventListener('input', updatePreview);
+            row.querySelector('.remove-btn').addEventListener('click', () => {
+                row.remove();
+                if (detailsContainer.children.length === 0) {
+                    createDetailRow(); // Always keep at least one row
+                }
+                updatePreview();
+            });
+        }
+
+        function updatePreview() {
+            const productName = productNameEl.value.trim();
+            const oldPrice = oldPriceEl.value.trim();
+            const newPrice = newPriceEl.value.trim();
+            
+            // Get all details from DOM
+            const detailsInputs = Array.from(document.querySelectorAll('.detail-input'));
+            const validDetails = detailsInputs.map(input => input.value.trim()).filter(val => val !== '');
+
+            // Check if we should show placeholder or text
+            if (!productName && !newPrice && validDetails.length === 0) {
+                emptyStateEl.classList.remove('hidden');
+                actualPostTextEl.classList.add('hidden');
+                imagePlaceholderEl.classList.add('hidden');
+                imageContainerEl.classList.add('hidden');
+                finalGeneratedText = "";
+                copyBtn.disabled = true;
+                return;
+            }
+
+            const introText = intros[currentCombo.intro] || intros[0];
+            const contextText = contexts[currentCombo.context] || contexts[0];
+            const outroText = outros[currentCombo.outro] || outros[0];
+
+            const detailsFormatted = validDetails.map(d => `🔸 ${d}`).join('\n');
+
+            let bodyText = contextText.replace('{product}', `🔹 ${productName || '[اسم المادة]'}`);
+            bodyText = bodyText.replace('{details}', detailsFormatted ? `\n${detailsFormatted}` : '');
+
+            let priceSection = '';
+            if (oldPrice !== '') {
+                priceSection = `السعر القديم : (${oldPrice}) دينار ❌\nالسعر الجديد : (${newPrice || '---'}) دينار ✅`;
+            } else if (newPrice !== '') {
+                priceSection = `السعر : (${newPrice}) دينار فقط! ✅`;
+            }
+
+            finalGeneratedText = `${introText}\n\n${bodyText}\n\n${priceSection}\n\n${outroText}\n\n${footerText}`;
+            
+            // Update UI
+            emptyStateEl.classList.add('hidden');
+            actualPostTextEl.classList.remove('hidden');
+            actualPostTextEl.innerText = finalGeneratedText;
+            copyBtn.disabled = false;
+
+            // Handle Image visibility logic
+            if (uploadedImageURL) {
+                imageContainerEl.classList.remove('hidden');
+                imagePlaceholderEl.classList.add('hidden');
+            } else {
+                imageContainerEl.classList.add('hidden');
+                imagePlaceholderEl.classList.remove('hidden');
+            }
+        }
+
+        function handleCopy() {
+            if (!finalGeneratedText) return;
+            
+            const textArea = document.createElement("textarea");
+            textArea.value = finalGeneratedText;
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                
+                // Show Success State
+                copyBtn.classList.replace('bg-[#0d6efd]', 'bg-[#198754]');
+                copyBtn.classList.replace('hover:bg-[#0b5ed7]', 'hover:bg-[#157347]');
+                copyBtn.classList.replace('border-[#0a58ca]', 'border-[#146c43]');
+                copyText.innerText = "تم النسخ بنجاح!";
+                copyIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                
+                setTimeout(() => {
+                    // Reset State
+                    copyBtn.classList.replace('bg-[#198754]', 'bg-[#0d6efd]');
+                    copyBtn.classList.replace('hover:bg-[#157347]', 'hover:bg-[#0b5ed7]');
+                    copyBtn.classList.replace('border-[#146c43]', 'border-[#0a58ca]');
+                    copyText.innerText = "نسخ النص";
+                    copyIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>`;
+                }, 3000);
+            } catch (err) {
+                console.error('Failed to copy', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Setup Event Listeners
+        productNameEl.addEventListener('input', updatePreview);
+        oldPriceEl.addEventListener('input', updatePreview);
+        newPriceEl.addEventListener('input', updatePreview);
+        
+        changeTemplateBtn.addEventListener('click', generateRandomCombo);
+        copyBtn.addEventListener('click', handleCopy);
+        
+        addDetailBtn.addEventListener('click', () => createDetailRow(""));
+
+        imageUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                if (uploadedImageURL) URL.revokeObjectURL(uploadedImageURL);
+                uploadedImageURL = URL.createObjectURL(file);
+                previewImgEl.src = uploadedImageURL;
+                updatePreview();
+            }
+        });
+
+        // Initialize App
+        createDetailRow();
+        generateRandomCombo();
+        updatePreview();
+
+    </script>
+</body>
+  </html>
